@@ -673,12 +673,12 @@ class CallController(private val app: Context) {
 
     private class QuotaException : Exception("quota")
 
-    private fun postJson(path: String, body: String, readTimeout: Int): String {
+    private fun postJson(path: String, body: String, timeoutMs: Int): String {
         val url = URL(BuildConfig.BRAIN_URL.replace("/api/chat", path))
         val conn = (url.openConnection() as HttpURLConnection).apply {
             requestMethod = "POST"
             connectTimeout = 12000
-            readTimeout = readTimeout
+            readTimeout = timeoutMs
             doOutput = true
             setRequestProperty("Content-Type", "application/json")
             setRequestProperty("x-app-key", BuildConfig.APP_KEY)
