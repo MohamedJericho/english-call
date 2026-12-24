@@ -548,7 +548,7 @@ private fun SettingsSheet(c: CallController, onClose: () -> Unit) {
         Segmented(
             options = listOf("auto" to "تلقائي", "beginner" to "مبتدئ", "intermediate" to "متوسط"),
             selected = c.level,
-            onSelect = { c.setLevel(it) }
+            onSelect = { c.chooseLevel(it) }
         )
         Spacer(Modifier.height(6.dp))
         Text(
@@ -566,7 +566,7 @@ private fun SettingsSheet(c: CallController, onClose: () -> Unit) {
                 c.rate >= 0.8f -> "0.85"
                 else -> "0.7"
             },
-            onSelect = { c.setRate(it.toFloat()) }
+            onSelect = { c.chooseRate(it.toFloat()) }
         )
 
         Spacer(Modifier.height(20.dp))
@@ -580,13 +580,13 @@ private fun SettingsSheet(c: CallController, onClose: () -> Unit) {
                         Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(12.dp))
-                            .clickable { c.setVoice(name) }
+                            .clickable { c.chooseVoice(name) }
                             .padding(vertical = 4.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         RadioButton(
                             selected = c.voiceName == name,
-                            onClick = { c.setVoice(name) }
+                            onClick = { c.chooseVoice(name) }
                         )
                         Text(label, color = Ink, fontSize = 13.5.sp)
                     }

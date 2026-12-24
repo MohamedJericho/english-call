@@ -138,17 +138,17 @@ class CallController(private val app: Context) {
         beginListening()
     }
 
-    fun setLevel(value: String) {
+    fun chooseLevel(value: String) {
         level = value
         prefs.edit().putString("level", value).apply()
     }
 
-    fun setRate(value: Float) {
+    fun chooseRate(value: Float) {
         rate = value
         prefs.edit().putFloat("rate", value).apply()
     }
 
-    fun setVoice(name: String) {
+    fun chooseVoice(name: String) {
         voiceName = name
         prefs.edit().putString("voice", name).apply()
         applyVoice(name)
